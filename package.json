@@ -42,8 +42,7 @@
     "bin",
     "lib",
     "platforms",
-    "docs",
-    "test"
+    "docs"
   ],
   "scripts": {
     "test": "node test/smoke.js"
@@ -54,10 +53,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DirazCoder/brainfry.git"
+    "url": "git+https://github.com"
   },
-  "homepage": "https://github.com/DirazCoder/brainfry#readme",
+  "homepage": "https://github.com",
   "bugs": {
-    "url": "https://github.com/DirazCoder/brainfry/issues"
+    "url": "https://github.com"
   }
 }
