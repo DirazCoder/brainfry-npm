@@ -53,10 +53,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com"
+    "url": "git+https://github.com/DirazCoder/brainfry.git"
   },
-  "homepage": "https://github.com",
+  "homepage": "https://github.com/DirazCoder/brainfry#readme",
   "bugs": {
-    "url": "https://github.com"
+    "url": "https://github.com/DirazCoder/brainfry/issues"
   }
 }
