@@ -1,6 +1,6 @@
 {
   "name": "brainfry-npm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Brainfry — a Brainfuck toolchain (bytecode compiler + VM, interpreter, JIT, native compiler, Wasm/JS/C transpilers, debugger) with prebuilt binaries for six OS/arch targets. Detects your host and runs the right binary.",
   "keywords": [
     "brainfuck",
