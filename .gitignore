@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# local scratch
+*.bfry
+*.bf

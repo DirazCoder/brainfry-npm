@@ -1,0 +1,63 @@
+{
+  "name": "brainfry-npm",
+  "version": "0.1.0",
+  "description": "Brainfry — a Brainfuck toolchain (bytecode compiler + VM, interpreter, JIT, native compiler, Wasm/JS/C transpilers, debugger) with prebuilt binaries for six OS/arch targets. Detects your host and runs the right binary.",
+  "keywords": [
+    "brainfuck",
+    "brainfry",
+    "bf",
+    "compiler",
+    "interpreter",
+    "jit",
+    "bytecode",
+    "wasm",
+    "webassembly",
+    "transpiler",
+    "debugger",
+    "esoteric-language",
+    "cli",
+    "binary"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "brainfry": "bin/brainfry.js",
+    "brainfry-npm": "bin/brainfry.js",
+    "bfc": "bin/bfc.js",
+    "bfrun": "bin/bfrun.js",
+    "bfinterp": "bin/bfinterp.js",
+    "bfjit": "bin/bfjit.js",
+    "bfnative": "bin/bfnative.js",
+    "bfwasm": "bin/bfwasm.js",
+    "bfjs": "bin/bfjs.js",
+    "bf2c": "bin/bf2c.js",
+    "bfdbg": "bin/bfdbg.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "platforms",
+    "docs",
+    "test"
+  ],
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DirazCoder/brainfry.git"
+  },
+  "homepage": "https://github.com/DirazCoder/brainfry#readme",
+  "bugs": {
+    "url": "https://github.com/DirazCoder/brainfry/issues"
+  }
+}
