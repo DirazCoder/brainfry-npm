@@ -3,7 +3,7 @@
 /**
  * brainfry-npm smoke test — `npm test`.
  *
- * 1. every bundled platform folder contains all ten binaries
+ * 1. every bundled platform folder contains all eleven tools
  * 2. every bin/ shim resolves to a runner that exists
  * 3. platform detection and alias normalization behave
  * 4. the current host's binary actually runs (Hello World through
@@ -124,6 +124,10 @@ function checkRunnerOnHost() {
     const vm = runner.runSync('bfrun', [bfry], { stdio: 'pipe', encoding: 'utf8' });
     assert.strictEqual(vm.status, 0, `bfrun exited ${vm.status}`);
     assert.strictEqual(vm.stdout.trim(), 'Hello World!');
+
+    const rawHelp = runner.runSync('binrun', ['--help'], { stdio: 'pipe', encoding: 'utf8' });
+    assert.strictEqual(rawHelp.status, 0, `binrun --help exited ${rawHelp.status}`);
+    assert(rawHelp.stdout.includes('usage: binrun'), 'binrun help output is missing');
 
     const jit = runner.runSync('bfjit', [src], { stdio: 'pipe', encoding: 'utf8' });
     assert.strictEqual(jit.status, 0, `bfjit exited ${jit.status}`);

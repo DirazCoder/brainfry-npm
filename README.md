@@ -23,6 +23,7 @@ independent times** to make sure they agree with each other:
 |---|---|
 | `bfc` | You want to compile Brainfuck source to reusable `.bfry` bytecode. |
 | `bfrun` | You want to execute that `.bfry` bytecode in a VM. |
+| `binrun` | You want to load and execute a raw `.bin` payload from `bfnative --target raw-*`. |
 | `bfinterp` | You want a direct, easy-to-audit reference interpreter. Slow, but honest. |
 | `bfjit` | You want native speed on the current machine, no files written. |
 | `bfnative` | You want a standalone executable for any of the six supported targets. |
@@ -56,6 +57,7 @@ npx brainfry-npm --help
 npx brainfry-npm bfinterp hello.bf
 npx brainfry-npm bfc hello.bf            # writes hello.bfry
 npx brainfry-npm bfrun hello.bfry
+npx -p brainfry-npm binrun hello.bin     # runs a raw bfnative payload
 npx brainfry-npm bfnative --target linux-aarch64 hello.bf
 ```
 
@@ -65,6 +67,7 @@ without the subcommand hop:
 ```sh
 npx -p brainfry-npm bfinterp hello.bf
 npx -p brainfry-npm bfc hello.bf
+npx -p brainfry-npm binrun hello.bin
 ```
 
 **`bfjit` needs this form.** The multicall `brainfry` binary is the WASI-style
@@ -78,12 +81,14 @@ npx -p brainfry-npm bfjit hello.bf      # works
 
 ## Usage after `npm install -g`
 
-A global install links all eleven commands straight onto your `PATH`:
+A global install links all eleven tools (plus the `brainfry-npm` alias) onto
+your `PATH`:
 
 ```sh
 brainfry --help
 bfinterp hello.bf
 bfc hello.bf && bfrun hello.bfry
+binrun hello.bin                 # raw .bin payload from bfnative --target raw-*
 bfjit hello.bf
 bfnative hello.bf                 # host target by default
 bfwasm hello.bf -o hello.wasm     # or hello.js for browser output
@@ -104,6 +109,7 @@ and use `npx`/npm scripts instead.
   "scripts": {
     "build:bf": "bfc src/main.bf dist/main.bfry",
     "run:bf": "bfrun dist/main.bfry",
+    "run:raw": "binrun dist/main.bin",
     "fast": "bfjit src/main.bf",
     "exe": "bfnative src/main.bf -o dist/main"
   }
@@ -185,7 +191,7 @@ Low-level escape hatch when you need streaming stdin/stdout yourself.
 ```js
 brainfry.detectPlatform();     // e.g. 'linux-x86_64'
 brainfry.listPlatforms();       // all six canonical names
-brainfry.listTools();           // the ten bundled commands
+brainfry.listTools();           // the eleven bundled tools
 brainfry.normalizePlatform('linux-arm64');  // 'linux-aarch64'
 brainfry.binaryName('bfc', 'windows-x86_64'); // 'bfc.exe'
 brainfry.getBinaryPath('bfjit');  // absolute path on this host

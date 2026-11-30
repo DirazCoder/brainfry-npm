@@ -30,6 +30,7 @@
     "brainfry-npm": "bin/brainfry.js",
     "bfc": "bin/bfc.js",
     "bfrun": "bin/bfrun.js",
+    "binrun": "bin/binrun.js",
     "bfinterp": "bin/bfinterp.js",
     "bfjit": "bin/bfjit.js",
     "bfnative": "bin/bfnative.js",
